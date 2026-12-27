@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2b">
+  <meta name="description" content="The International Federation of Cwicwellan is the international governing body for Cwicwellan. Discover the sport and its official rules.">
+  <title>International Federation of Cwicwellan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101c2b;
+      --panel: #172638;
+      --panel-light: #1d3044;
+      --ink: #f4f6f8;
+      --muted: #a9b7c5;
+      --gold: #d7b879;
+      --line: rgba(220, 231, 241, .14);
+      --blue: #8fc4e6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .site-header {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .identity { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid rgba(215,184,121,.65); border-radius: 50%;
+      color: var(--gold); font: 800 19px "Manrope", sans-serif; letter-spacing: -.08em;
+    }
+    .identity-name { font: 700 13px/1.35 "Manrope", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .identity-sub { color: var(--muted); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+      margin-left: 28px; transition: color .2s ease;
+    }
+    nav a:hover { color: var(--gold); }
+    .hero {
+      position: relative; overflow: hidden;
+      width: min(1160px, calc(100% - 48px)); margin: 0 auto;
+      padding: 112px 0 105px;
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; width: 510px; height: 510px;
+      right: -85px; top: 25px; border: 1px solid rgba(215,184,121,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(215,184,121,.025), 0 0 0 110px rgba(215,184,121,.02);
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--gold);
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+    h1 {
+      max-width: 800px; margin: 25px 0 22px;
+      font: 600 clamp(42px, 7vw, 76px)/1.08 "Manrope", sans-serif;
+      letter-spacing: -.055em;
+    }
+    h1 span { color: var(--gold); }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 17px; line-height: 1.85; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button {
+      min-height: 50px; padding: 0 22px; display: inline-flex; align-items: center;
+      justify-content: center; gap: 12px; border: 1px solid var(--gold);
+      border-radius: 3px; background: var(--gold); color: #172333;
+      text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #e5cb98; }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .arrow { font-size: 18px; line-height: 1; }
+    .section-wrap { background: #f1f3f4; color: #172536; }
+    .section { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 82px 0; }
+    .section-label { color: #987b48; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { margin: 12px 0 18px; font: 700 clamp(29px, 4vw, 42px)/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+    .intro { max-width: 720px; color: #586777; font-size: 16px; }
+    .facts {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      margin-top: 48px; background: #d7dde1; border: 1px solid #d7dde1;
+    }
+    .fact { min-height: 160px; padding: 27px 28px; background: #f1f3f4; }
+    .fact-number { color: #987b48; font: 700 38px "Manrope", sans-serif; letter-spacing: -.05em; }
+    .fact-title { margin-top: 6px; font: 700 13px "Manrope", sans-serif; }
+    .fact-note { margin-top: 5px; color: #687785; font-size: 12px; }
+    .governance {
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; align-items: start;
+      width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 88px 0;
+    }
+    .governance h2 { color: var(--ink); }
+    .governance p { color: var(--muted); margin: 0; }
+    .responsibilities { border-top: 1px solid var(--line); }
+    .responsibility {
+      display: grid; grid-template-columns: 38px 1fr; gap: 17px;
+      padding: 19px 0; border-bottom: 1px solid var(--line);
+    }
+    .responsibility-number { color: var(--gold); font: 600 12px "Manrope", sans-serif; padding-top: 3px; }
+    .responsibility strong { display: block; font: 600 14px "Manrope", sans-serif; }
+    .responsibility span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .rules-panel {
+      width: min(1160px, calc(100% - 48px)); margin: 0 auto 90px;
+      padding: 46px 50px; display: flex; align-items: center; justify-content: space-between; gap: 30px;
+      background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+    }
+    .rules-panel h2 { margin: 0 0 9px; color: var(--ink); font-size: 27px; }
+    .rules-panel p { margin: 0; max-width: 590px; color: var(--muted); font-size: 14px; }
+    footer {
+      border-top: 1px solid var(--line); color: var(--muted);
+      width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 27px 0 35px;
+      display: flex; justify-content: space-between; gap: 20px; font-size: 11px;
+      letter-spacing: .04em;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    @media (max-width: 700px) {
+      .site-header, .hero, .section, .governance, .rules-panel, footer { width: min(100% - 36px, 560px); }
+      .site-header { min-height: 76px; }
+      nav a { margin-left: 15px; font-size: 12px; }
+      nav a:first-child { display: none; }
+      .hero { padding: 82px 0 88px; }
+      .hero::after { width: 310px; height: 310px; right: -185px; top: 45px; }
+      .hero-copy { font-size: 15px; }
+      .section { padding: 64px 0; }
+      .facts { grid-template-columns: 1fr; }
+      .fact { min-height: 125px; }
+      .governance { grid-template-columns: 1fr; gap: 30px; padding: 66px 0; }
+      .rules-panel { margin-bottom: 65px; padding: 30px 25px; align-items: flex-start; flex-direction: column; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="identity" href="#" aria-label="International Federation of Cwicwellan home">
+      <span class="mark" aria-hidden="true">IFC</span>
+      <span>
+        <span class="identity-name">International Federation<br>of Cwicwellan</span>
+        <span class="identity-sub">Governing body</span>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#about">The sport</a>
+      <a href="#federation">Federation</a>
+      <a href="https://ifc-sport-ofcl.github.io/rules/">Official rules ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">The International Federation of Cwicwellan</div>
+      <h1>One sport.<br><span>A shared standard.</span></h1>
+      <p class="hero-copy">
+        The International Federation of Cwicwellan is the international governing body
+        for Cwicwellan. We oversee the sport and maintain the official rules that
+        provide a common foundation for the game.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://ifc-sport-ofcl.github.io/rules/">Explore the official rules <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="#about">Discover Cwicwellan <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <div class="section-wrap" id="about">
+      <section class="section">
+        <div class="section-label">About the sport</div>
+        <h2>A game built around teamwork.</h2>
+        <p class="intro">
+          Cwicwellan is a team sport in which two sides play simultaneously to attack
+          and defend. Players work together to move the ball and create a scoring
+          opportunity for their team's Catcher.
+        </p>
+        <div class="facts" aria-label="Cwicwellan at a glance">
+          <div class="fact">
+            <div class="fact-number">12</div>
+            <div class="fact-title">Players per team</div>
+            <div class="fact-note">Twenty-four players in a full match.</div>
+          </div>
+          <div class="fact">
+            <div class="fact-number">3</div>
+            <div class="fact-title">Player positions</div>
+            <div class="fact-note">Catcher, Defender and Attacker.</div>
+          </div>
+          <div class="fact">
+            <div class="fact-number">12</div>
+            <div class="fact-title">Standard target points</div>
+            <div class="fact-note">The first team to reach the target wins.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="governance" id="federation">
+      <div>
+        <div class="section-label">Our role</div>
+        <h2>Stewardship of the game.</h2>
+        <p>
+          A shared set of rules helps make the sport understandable and consistent.
+          The Federation provides the framework for Cwicwellan at the international level.
+        </p>
+      </div>
+      <div class="responsibilities">
+        <div class="responsibility">
+          <div class="responsibility-number">01</div>
+          <div><strong>International governance</strong><span>Overseeing Cwicwellan as its international governing body.</span></div>
+        </div>
+        <div class="responsibility">
+          <div class="responsibility-number">02</div>
+          <div><strong>Official rules</strong><span>Maintaining the official rules and holding authority to amend them.</span></div>
+        </div>
+        <div class="responsibility">
+          <div class="responsibility-number">03</div>
+          <div><strong>Regional associations</strong><span>Providing for subordinate associations in individual regions.</span></div>
+        </div>
+        <div class="responsibility">
+          <div class="responsibility-number">04</div>
+          <div><strong>Official matches</strong><span>Allowing specific rule provisions to be modified or simplified when necessary for an official match.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules-panel" aria-labelledby="rules-heading">
+      <div>
+        <div class="section-label">The official standard</div>
+        <h2 id="rules-heading">Read the Cwicwellan Rules.</h2>
+        <p>
+          Explore the official regulations governing the playing field, teams,
+          gameplay, scoring, match administration and tournaments.
+        </p>
+      </div>
+      <a class="button" href="https://ifc-sport-ofcl.github.io/rules/">View official rules <span class="arrow" aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© International Federation of Cwicwellan</span>
+    <a href="https://ifc-sport-ofcl.github.io/rules/">Cwicwellan Official Rules ↗</a>
+  </footer>
+</body>
+</html>
