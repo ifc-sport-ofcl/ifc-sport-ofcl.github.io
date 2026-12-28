@@ -63,9 +63,8 @@
     .hero {
       min-height: 465px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 170px;
+      grid-template-columns: 1fr;
       align-items: center;
-      gap: 50px;
       padding: 80px 0 88px;
     }
     .eyebrow {
@@ -105,26 +104,6 @@
     }
     .button:hover { background: var(--blue-dark); }
     .arrow { font-size: 16px; }
-    .hero-mark {
-      width: 150px;
-      height: 150px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #c7d8de;
-      border-radius: 50%;
-      color: var(--blue);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -.09em;
-      position: relative;
-    }
-    .hero-mark::before {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border: 1px solid #dce7ea;
-      border-radius: 50%;
-    }
     .about {
       padding: 55px 0 60px;
       border-top: 1px solid var(--line);
@@ -181,37 +160,6 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .scoring {
-      display: grid;
-      grid-template-columns: 170px 1fr;
-      gap: 35px;
-      align-items: center;
-      margin-top: 42px;
-      padding: 25px 28px;
-      background: var(--surface);
-    }
-    .score-number {
-      color: var(--blue);
-      font-size: 50px;
-      line-height: 1;
-      font-weight: 700;
-      letter-spacing: -.07em;
-    }
-    .score-caption {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .scoring p {
-      max-width: 620px;
-      margin: 0;
-      color: #52636b;
-      font-size: 13px;
-      line-height: 1.85;
-    }
     footer {
       min-height: 76px;
       display: flex;
@@ -233,18 +181,10 @@
         gap: 35px;
         padding: 68px 0 72px;
       }
-      .hero-mark {
-        width: 88px;
-        height: 88px;
-        font-size: 19px;
-      }
-      .hero-mark::before { inset: 7px; }
       .hero p { font-size: 14px; }
       .about { padding: 42px 0 48px; }
       .section-heading { align-items: flex-start; }
       .about-grid { grid-template-columns: 1fr; gap: 28px; }
-      .scoring { grid-template-columns: 1fr; gap: 15px; padding: 22px; }
-      .score-number { font-size: 43px; }
       footer {
         align-items: flex-start;
         justify-content: center;
@@ -284,7 +224,6 @@
             Read the official rules <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="hero-mark" aria-hidden="true">IFC</div>
       </section>
 
       <section class="about" aria-labelledby="about-title">
@@ -305,7 +244,8 @@
             The aim is to score by having the team's Catcher catch a ball struck
             by a teammate before it touches the ground. This makes timing and
             cooperation essential: the scoring play depends on the work of
-            multiple players, rather than an individual action alone.
+            multiple players, rather than an individual action alone. The standard target score
+            for a match is twelve points.
           </p>
 
           <div class="roles" aria-label="Players per team">
@@ -324,17 +264,6 @@
           </div>
         </div>
 
-        <div class="scoring">
-          <div>
-            <div class="score-number">12</div>
-            <div class="score-caption">Standard target score</div>
-          </div>
-          <p>
-            A team scores when its Catcher catches a ball struck by a teammate
-            before the ball touches the ground. The standard target for a match
-            is twelve points.
-          </p>
-        </div>
       </section>
 
       <footer>
